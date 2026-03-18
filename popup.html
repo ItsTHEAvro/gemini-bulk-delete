@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Gemini Bulk Delete</title>
+    <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+    <main class="app">
+        <header class="app__header">
+            <img src="assets/logo.png" alt="Gemini icon" class="app__logo">
+            <div>
+                <h1>Gemini Bulk Delete</h1>
+                <p class="subtitle">Fast, clean conversation management</p>
+            </div>
+        </header>
+
+        <section class="actions" aria-label="Conversation actions">
+            <button id="toggle-checkbox" data-action="toggle" class="btn btn--secondary">Toggle Checkboxes</button>
+            <div class="action-row">
+                <button id="select-all" data-action="selectAll" class="btn btn--primary">Select All</button>
+                <button id="select-none" data-action="selectNone" class="btn btn--neutral">Select None</button>
+            </div>
+            <button id="bulk-delete" data-action="delete" class="btn btn--danger">Bulk Delete</button>
+        </section>
+
+        <p id="status" class="status" role="status" aria-live="polite">Ready</p>
+
+        <footer class="app__footer">
+            <span>Author: ItsTHEAvro</span>
+        </footer>
+    </main>
+
+    <script src="popup.js"></script>
+</body>
+</html>

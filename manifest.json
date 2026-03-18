@@ -1,0 +1,24 @@
+{
+  "manifest_version": 2,
+  "name": "Gemini Bulk Delete",
+  "description": "Efficiently add, toggle, and bulk delete Gemini conversations.",
+  "version": "2.0.0",
+  "author": "ItsTHEAvro",
+  "browser_action": {
+    "default_popup": "popup.html",
+    "default_icon": "assets/logo.png"
+  },
+  "permissions": ["activeTab", "tabs", "*://gemini.google.com/*"],
+  "content_scripts": [
+    {
+      "matches": ["*://gemini.google.com/*"],
+      "js": ["scripts/content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "gemini-delete@example.com"
+    }
+  }
+}
