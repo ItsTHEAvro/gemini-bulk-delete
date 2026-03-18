@@ -1,5 +1,8 @@
 const statusEl = document.getElementById("status");
-const buttons = Array.from(document.querySelectorAll("button[data-action]"));
+const stopButton = document.getElementById("stop-delete");
+const actionButtons = Array.from(
+  document.querySelectorAll("button[data-action]"),
+).filter((button) => button.dataset.action !== "stop");
 
 function setStatus(message, type = "") {
   statusEl.textContent = message;
@@ -11,9 +14,17 @@ function setStatus(message, type = "") {
 }
 
 function setLoading(loading) {
-  buttons.forEach((button) => {
+  actionButtons.forEach((button) => {
     button.disabled = loading;
   });
+}
+
+function setStopEnabled(enabled) {
+  if (!stopButton) {
+    return;
+  }
+
+  stopButton.disabled = !enabled;
 }
 
 async function getActiveTab() {
@@ -42,6 +53,8 @@ async function dispatchAction(action) {
 
 async function handleAction(action) {
   try {
+    const isDeleteAction = action === "delete";
+    setStopEnabled(isDeleteAction);
     setLoading(true);
     setStatus("Working...");
 
@@ -51,11 +64,30 @@ async function handleAction(action) {
     setStatus(error.message || "Something went wrong.", "status--error");
   } finally {
     setLoading(false);
+    setStopEnabled(false);
   }
 }
 
-buttons.forEach((button) => {
+async function handleStop() {
+  try {
+    setStopEnabled(false);
+    setStatus("Stopping and reloading...");
+
+    const message = await dispatchAction("stop");
+    setStatus(message || "Stopping and reloading...", "status--success");
+  } catch (error) {
+    setStatus(error.message || "Unable to stop process.", "status--error");
+  }
+}
+
+actionButtons.forEach((button) => {
   button.addEventListener("click", () => {
     handleAction(button.dataset.action);
   });
 });
+
+if (stopButton) {
+  stopButton.addEventListener("click", () => {
+    handleStop();
+  });
+}

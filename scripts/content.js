@@ -24,8 +24,16 @@
     confirmTimeout: 12000,
   };
 
+  let stopRequested = false;
+
   function delay(ms) {
     return new Promise((resolve) => setTimeout(resolve, ms));
+  }
+
+  function throwIfStopRequested() {
+    if (stopRequested) {
+      throw new Error("Deletion stopped.");
+    }
   }
 
   function getConversationItems() {
@@ -357,6 +365,8 @@
     let lastClickAt = 0;
 
     while (hasOpenDialog()) {
+      throwIfStopRequested();
+
       const now = Date.now();
       if (now - started > timeout) {
         throw new Error(
@@ -377,6 +387,8 @@
   }
 
   async function deleteConversation(checkbox) {
+    throwIfStopRequested();
+
     const actionButton = findActionButton(checkbox);
     if (!actionButton) {
       throw new Error("Could not find conversation action menu.");
@@ -392,6 +404,7 @@
       ));
 
     await delay(WAIT.short);
+    throwIfStopRequested();
     triggerClick(deleteButton);
 
     const confirmButton =
@@ -402,16 +415,19 @@
       ));
 
     await delay(WAIT.short);
+    throwIfStopRequested();
     triggerClick(confirmButton);
 
     await confirmUntilDialogCloses();
     await delay(WAIT.medium);
+    throwIfStopRequested();
   }
 
   async function deleteSelectedConversations(selected) {
     let deleted = 0;
 
     for (const checkbox of selected) {
+      throwIfStopRequested();
       await deleteConversation(checkbox);
       deleted += 1;
     }
@@ -466,6 +482,8 @@
       };
     },
     async delete() {
+      stopRequested = false;
+
       const selectedCount = getSelectedCheckboxes().length;
       if (selectedCount === 0) {
         return {
@@ -478,6 +496,17 @@
       return {
         ok: true,
         message: `Deleted ${result.deleted} conversations.`,
+      };
+    },
+    stop() {
+      stopRequested = true;
+      setTimeout(() => {
+        window.location.reload();
+      }, 100);
+
+      return {
+        ok: true,
+        message: "Stopping deletion and reloading page...",
       };
     },
   };

@@ -7,6 +7,7 @@
   --secondary: #8b5cf6;
   --neutral: #4b5563;
   --danger: #ef4444;
+  --warning: #f59e0b;
   --focus: #22d3ee;
 }
 
@@ -117,6 +118,9 @@ h1 {
 }
 .btn--danger {
   background: var(--danger);
+}
+.btn--warning {
+  background: var(--warning);
 }
 
 .status {
